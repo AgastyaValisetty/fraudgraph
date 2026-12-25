@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: fraudgraph-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-fraudgraph}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fraudgraph}
+      POSTGRES_DB: ${POSTGRES_DB:-fraudgraph}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fraudgraph -d fraudgraph"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

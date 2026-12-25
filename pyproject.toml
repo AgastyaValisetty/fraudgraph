@@ -1,0 +1,35 @@
+[project]
+name = "fraudgraph"
+version = "0.1.0"
+description = "Real-Time Payment Fraud Triage with Hybrid GraphRAG & Multi-Agent MCP"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.7.0",
+    "python-dotenv>=1.0.1",
+    "networkx>=3.3",
+    "numpy>=1.26.0",
+    "openai>=1.50.0",
+    "langgraph>=0.2.35",
+    "mcp>=1.1.0",
+    "httpx>=0.27.0",
+    "pytest>=8.3.0",
+]
+
+[project.optional-dependencies]
+postgres = [
+    "psycopg[binary]>=3.2.0",
+    "pgvector>=0.3.5",
+]
+embeddings = [
+    "sentence-transformers>=3.0.0",
+]
+full = [
+    "fraudgraph[postgres,embeddings]",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
